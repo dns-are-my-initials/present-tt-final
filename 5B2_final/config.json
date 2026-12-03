@@ -1,0 +1,68 @@
+{
+  "//1": "LibreLane configuration for tt_um_present (PRESENT-80, Tiny Tapeout 1x1 tile, SKY130).",
+  "//2": "Keys starting with // are comments; LibreLane ignores them.",
+
+  "//3": "---------------- Project settings ----------------",
+  "//4": "Top-level module name; must match the Verilog.",
+  "DESIGN_NAME": "tt_um_present",
+  "//5": "All design source files (testbenches are not listed here).",
+  "VERILOG_FILES": ["dir::src/project.v"],
+
+  "//6": "---------------- Tuning (chosen by experiment) ----------------",
+  "//7": "Target cell density for global placement. The design needs at least 0.77, so lower values are raised to 0.77 automatically (GPL-0302). 80 and 85 gave worse slew and congestion.",
+  "PL_TARGET_DENSITY_PCT": 77,
+
+  "//8": "Clock period in ns: 20 ns = 50 MHz. Worst-case limit is about 13.6 ns (73 MHz), so 50 MHz leaves 32 % setup margin at the slow corner.",
+  "CLOCK_PERIOD": 20,
+
+  "//9": "Extra safety margin (ns) the tool aims for when fixing hold timing: after clock tree synthesis, then after global routing.",
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+
+  "//10": "Run the Verilator linter, including the cell models, before synthesis.",
+  "RUN_LINTER": 1,
+  "LINTER_INCLUDE_PDK_MODELS": 1,
+
+  "//11": "Name of the clock input port.",
+  "CLOCK_PORT": "clk",
+
+  "//12": "Die size in um for a 1x1 Tiny Tapeout tile.",
+  "DIE_AREA": "0 0 161.00 111.52",
+
+  "//13": "---------------- Tiny Tapeout requirements: do not change ----------------",
+  "//14": "Skip the KLayout checks (Magic DRC and Netgen LVS still run).",
+  "RUN_KLAYOUT_XOR": 0,
+  "RUN_KLAYOUT_DRC": 0,
+
+  "//15": "Do not add buffers on output pins.",
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
+
+  "//16": "Space between the die edge and the cell area, in multiples of the standard-cell site size.",
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 6,
+  "RIGHT_MARGIN_MULT": 6,
+
+  "//17": "Use DIE_AREA exactly, instead of sizing the die from the design.",
+  "FP_SIZING": "absolute",
+
+  "//18": "Let global routing finish even if some regions are crowded; detailed routing resolves it.",
+  "GRT_ALLOW_CONGESTION": 1,
+
+  "//19": "Length (um) of the pin shapes on the tile edge.",
+  "FP_IO_HLENGTH": 2,
+  "FP_IO_VLENGTH": 2,
+
+  "//20": "Spacing (um) of the vertical power straps.",
+  "FP_PDN_VPITCH": 38.87,
+
+  "//21": "Build a clock tree so the clock reaches all flip-flops with low skew.",
+  "RUN_CTS": 1,
+
+  "//22": "No power rings around the tile; Tiny Tapeout provides power.",
+  "FP_PDN_MULTILAYER": 0,
+
+  "//23": "Settings for the exported layout views (avoid LVS issues; pin-only LEF).",
+  "MAGIC_DEF_LABELS": 0,
+  "MAGIC_WRITE_LEF_PINONLY": 1
+}
