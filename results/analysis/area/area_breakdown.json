@@ -1,0 +1,17 @@
+{
+ "data state register (64 FF)": 1361.3056000000015,
+ "key register (80 FF)": 1786.7136000000037,
+ "control: round counter, busy, done": 148.8928,
+ "input synchronisers (12 FF)": 255.24479999999997,
+ "fill + decap (physical)": 1764.1920000000034,
+ "tap cells (physical)": 281.5200000000006,
+ "control: round counter, busy, done -> next-value logic": 174.95946666666666,
+ "data state register (64 FF) -> next-value logic": 4861.32906666667,
+ "key register (80 FF) -> next-value logic": 2125.580266666669,
+ "unattributed logic": 122.61759999999998,
+ "input synchronisers (12 FF) -> next-value logic": 90.08639999999998,
+ "clock tree": 1046.0032,
+ "repair buffers (fanout/input)": 760.7296000000002,
+ "hold-fix delay buffers": 1661.5936000000042,
+ "tie cells (constant outputs)": 52.55039999999999
+}

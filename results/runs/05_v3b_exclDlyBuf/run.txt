@@ -1,0 +1,1 @@
+v3b + exclude clkdlybuf4s25, CLOCK_PERIOD=20

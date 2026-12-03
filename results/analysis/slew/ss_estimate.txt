@@ -1,0 +1,16 @@
+limit 0.75 ns:   1 nets over,    9 pins; drivers: {'xnor2_2': 1}
+limit 1.0 ns:   0 nets over,    0 pins; drivers: {}
+limit 1.5 ns:   0 nets over,    0 pins; drivers: {}
+worst 12:
+   0.76 ns  _0410_     load  36.0 fF  fanout  8  driver xnor2_2
+   0.74 ns  net91      load  45.8 fF  fanout 10  driver clkdlybuf4s25_1
+   0.73 ns  _0264_     load  36.8 fF  fanout  6  driver xor2_2
+   0.73 ns  _0233_     load  36.8 fF  fanout  7  driver xor2_2
+   0.72 ns  _0353_     load  34.3 fF  fanout  7  driver xnor2_2
+   0.72 ns  net71      load  44.7 fF  fanout 10  driver clkdlybuf4s25_1
+   0.72 ns  net95      load  44.5 fF  fanout 10  driver clkdlybuf4s25_1
+   0.72 ns  net26      load  44.4 fF  fanout 10  driver clkdlybuf4s25_1
+   0.71 ns  net87      load  43.9 fF  fanout 10  driver clkdlybuf4s25_1
+   0.70 ns  net89      load  43.5 fF  fanout 10  driver clkdlybuf4s25_1
+   0.70 ns  net14      load  43.1 fF  fanout 10  driver clkdlybuf4s25_1
+   0.70 ns  net17      load  43.1 fF  fanout 10  driver clkdlybuf4s25_1

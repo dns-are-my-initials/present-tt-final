@@ -1,0 +1,87 @@
+GATE LEVEL: netlist = /work/test/gate_level_netlist.v
+GATE LEVEL: cell models = /work/test/sky130_cells_used.v
+rm -f results.xml
+mkdir -p sim_build/gl
+/usr/bin/iverilog -o sim_build/gl/sim.vvp -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -f sim_build/gl/cmds.f -s cocotb_iverilog_dump  /work/test/sky130_cells_used.v /work/test/gate_level_netlist.v /work/test/tb.v sim_build/gl/cocotb_iverilog_dump.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+     /usr/bin/vvp -m /opt/venv/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-musl.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.16 interpreter at /opt/venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796136287
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_reset_state (1/10)
+                                                            After reset every output is a clean 0/1 value, with busy = done = 0.
+   950.00ns INFO     cocotb.tb                          [gate level] outputs defined after reset
+   950.00ns INFO     cocotb.regression                  test.test_reset_state passed
+   950.00ns INFO     cocotb.regression                  running test.test_official_vectors (2/10)
+                                                            The four official test vectors from the PRESENT paper.
+ 95500.00ns INFO     cocotb.tb                          [gate level] 4 official vectors correct, 31 cycles each
+ 95500.00ns INFO     cocotb.regression                  test.test_official_vectors passed
+ 95500.00ns INFO     cocotb.regression                  running test.test_every_sbox_input (3/10)
+                                                            Plaintexts 0x000..0, 0x111..1, ..., 0xFFF..F with key 0.
+470850.00ns INFO     cocotb.tb                          [gate level] all 16 inputs reach all 16 S-boxes in round 1: correct
+470850.00ns INFO     cocotb.regression                  test.test_every_sbox_input passed
+470850.00ns INFO     cocotb.regression                  running test.test_random_vectors (4/10)
+                                                            Random keys and plaintexts, back to back, against the golden model.
+5151800.00ns INFO     cocotb.tb                          [gate level] 200 random encryptions correct (seed 2026)
+5151800.00ns INFO     cocotb.regression                  test.test_random_vectors passed
+5151800.00ns INFO     cocotb.regression                  running test.test_inputs_ignored_while_busy (5/10)
+                                                            load_key, load_pt and start strobes during an encryption change nothing.
+5176150.00ns INFO     cocotb.tb                          [gate level] strobes during busy ignored
+5176150.00ns INFO     cocotb.regression                  test.test_inputs_ignored_while_busy passed
+5176150.00ns INFO     cocotb.regression                  running test.test_read_before_done_ignored (6/10)
+                                                            read_next before any result is ignored, and does not disturb loaded data.
+5202900.00ns INFO     cocotb.tb                          [gate level] read_next before done ignored
+5202900.00ns INFO     cocotb.regression                  test.test_read_before_done_ignored passed
+5202900.00ns INFO     cocotb.regression                  running test.test_long_start_strobe (7/10)
+                                                            A start pin held high for 100 cycles encrypts exactly once.
+5234250.01ns INFO     cocotb.tb                          [gate level] start held 100 cycles: exactly one encryption
+5234250.01ns INFO     cocotb.regression                  test.test_long_start_strobe passed
+5234250.01ns INFO     cocotb.regression                  running test.test_start_has_priority (8/10)
+                                                            start and load_key pressed together: start wins, the key is not shifted.
+5258600.01ns INFO     cocotb.tb                          [gate level] start has priority over load_key
+5258600.01ns INFO     cocotb.regression                  test.test_start_has_priority passed
+5258600.01ns INFO     cocotb.regression                  running test.test_reset_mid_encryption (9/10)
+                                                            Reset during an encryption clears busy and done, and the chip recovers.
+5299150.01ns INFO     cocotb.tb                          [gate level] reset mid-encryption: cleared and recovered
+5299150.01ns INFO     cocotb.regression                  test.test_reset_mid_encryption passed
+5299150.01ns INFO     cocotb.regression                  running test.test_load_clears_done (10/10)
+                                                            Loading new data after a result clears done and blanks the output.
+5324300.01ns INFO     cocotb.tb                          [gate level] new load clears done
+5324300.01ns INFO     cocotb.regression                  test.test_load_clears_done passed
+5324300.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test.test_reset_state                 PASS         950.00           0.04      24446.36  **
+                                                        ** test.test_official_vectors            PASS       94550.00           0.16     578459.38  **
+                                                        ** test.test_every_sbox_input            PASS      375350.00           0.71     530361.47  **
+                                                        ** test.test_random_vectors              PASS     4680950.00          10.71     437080.66  **
+                                                        ** test.test_inputs_ignored_while_busy   PASS       24350.00           0.04     591028.65  **
+                                                        ** test.test_read_before_done_ignored    PASS       26750.00           0.04     617584.20  **
+                                                        ** test.test_long_start_strobe           PASS       31350.00           0.04     713063.70  **
+                                                        ** test.test_start_has_priority          PASS       24350.00           0.04     541649.62  **
+                                                        ** test.test_reset_mid_encryption        PASS       40550.00           0.06     712196.14  **
+                                                        ** test.test_load_clears_done            PASS       25150.00           0.04     658469.01  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0                 5324300.01          11.89     447761.58  **
+                                                        *********************************************************************************************
+FST info: dumpfile tb.vcd opened for output.
+FST warning: sim_build/gl/cocotb_iverilog_dump.v:3: $dumpfile called after $dumpvars started,
+                                                    using existing file (tb.vcd).
+FST warning: ignoring signals in previously scanned scope tb.
+  ✓ test.test_reset_state
+  ✓ test.test_official_vectors
+  ✓ test.test_every_sbox_input
+  ✓ test.test_random_vectors
+  ✓ test.test_inputs_ignored_while_busy
+  ✓ test.test_read_before_done_ignored
+  ✓ test.test_long_start_strobe
+  ✓ test.test_start_has_priority
+  ✓ test.test_reset_mid_encryption
+  ✓ test.test_load_clears_done
+✅ 10 of 10 tests passed

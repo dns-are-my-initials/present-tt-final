@@ -1,0 +1,88 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/claude/present-tt/test'
+/opt/tools/bin/iverilog -o sim_build/gl/sim.vvp -D COCOTB_SIM=1 -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -I/home/claude/present-tt/test/../vulkos -f sim_build/gl/cmds.f  /home/claude/present-tt/test/sky130_cells_used.v /home/claude/present-tt/test/gate_level_netlist.v /home/claude/present-tt/test/tb.v
+rm -f results.xml
+MODULE=test TESTCASE= TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /opt/tools/bin/vvp -M /usr/local/lib/python3.13/dist-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/gl/sim.vvp  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /usr/local/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796124372
+     0.00ns INFO     cocotb.regression                  Found test test.test_reset_state
+     0.00ns INFO     cocotb.regression                  Found test test.test_official_vectors
+     0.00ns INFO     cocotb.regression                  Found test test.test_every_sbox_input
+     0.00ns INFO     cocotb.regression                  Found test test.test_random_vectors
+     0.00ns INFO     cocotb.regression                  Found test test.test_inputs_ignored_while_busy
+     0.00ns INFO     cocotb.regression                  Found test test.test_read_before_done_ignored
+     0.00ns INFO     cocotb.regression                  Found test test.test_long_start_strobe
+     0.00ns INFO     cocotb.regression                  Found test test.test_start_has_priority
+     0.00ns INFO     cocotb.regression                  Found test test.test_reset_mid_encryption
+     0.00ns INFO     cocotb.regression                  Found test test.test_load_clears_done
+     0.00ns INFO     cocotb.regression                  running test_reset_state (1/10)
+                                                          After reset every output is a clean 0/1 value, with busy = done = 0.
+                                                          
+                                                          Matters most at gate level: the 144 data and key flip-flops have no reset
+                                                          (to save area), so they start unknown (X). This shows the X never reaches
+                                                          an output pin.
+   950.00ns INFO     cocotb.tb                          [gate level] outputs defined after reset
+   950.00ns INFO     cocotb.regression                  test_reset_state passed
+   950.00ns INFO     cocotb.regression                  running test_official_vectors (2/10)
+                                                          The four official test vectors from the PRESENT paper.
+ 95500.00ns INFO     cocotb.tb                          [gate level] 4 official vectors correct, 31 cycles each
+ 95500.00ns INFO     cocotb.regression                  test_official_vectors passed
+ 95500.00ns INFO     cocotb.regression                  running test_every_sbox_input (3/10)
+                                                          Plaintexts 0x000..0, 0x111..1, ..., 0xFFF..F with key 0.
+                                                          
+                                                          In round 1 every one of the 16 S-box instances sees every one of its
+                                                          16 possible inputs.
+470850.00ns INFO     cocotb.tb                          [gate level] all 16 inputs reach all 16 S-boxes in round 1: correct
+470850.00ns INFO     cocotb.regression                  test_every_sbox_input passed
+470850.00ns INFO     cocotb.regression                  running test_random_vectors (4/10)
+                                                          Random keys and plaintexts, back to back, against the golden model.
+5151800.00ns INFO     cocotb.tb                          [gate level] 200 random encryptions correct (seed 2026)
+5151800.00ns INFO     cocotb.regression                  test_random_vectors passed
+5151800.00ns INFO     cocotb.regression                  running test_inputs_ignored_while_busy (5/10)
+                                                           load_key, load_pt and start strobes during an encryption change nothing.
+5176150.00ns INFO     cocotb.tb                          [gate level] strobes during busy ignored
+5176150.00ns INFO     cocotb.regression                  test_inputs_ignored_while_busy passed
+5176150.00ns INFO     cocotb.regression                  running test_read_before_done_ignored (6/10)
+                                                           read_next before any result is ignored, and does not disturb loaded data.
+5202900.00ns INFO     cocotb.tb                          [gate level] read_next before done ignored
+5202900.01ns INFO     cocotb.regression                  test_read_before_done_ignored passed
+5202900.01ns INFO     cocotb.regression                  running test_long_start_strobe (7/10)
+                                                           A start pin held high for 100 cycles encrypts exactly once.
+5234250.01ns INFO     cocotb.tb                          [gate level] start held 100 cycles: exactly one encryption
+5234250.01ns INFO     cocotb.regression                  test_long_start_strobe passed
+5234250.01ns INFO     cocotb.regression                  running test_start_has_priority (8/10)
+                                                           start and load_key pressed together: start wins, the key is not shifted.
+5258600.01ns INFO     cocotb.tb                          [gate level] start has priority over load_key
+5258600.01ns INFO     cocotb.regression                  test_start_has_priority passed
+5258600.01ns INFO     cocotb.regression                  running test_reset_mid_encryption (9/10)
+                                                           Reset during an encryption clears busy and done, and the chip recovers.
+5299150.01ns INFO     cocotb.tb                          [gate level] reset mid-encryption: cleared and recovered
+5299150.01ns INFO     cocotb.regression                  test_reset_mid_encryption passed
+5299150.01ns INFO     cocotb.regression                  running test_load_clears_done (10/10)
+                                                           Loading new data after a result clears done and blanks the output.
+5324300.01ns INFO     cocotb.tb                          [gate level] new load clears done
+5324300.01ns INFO     cocotb.regression                  test_load_clears_done passed
+5324300.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                         ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *********************************************************************************************
+                                                         ** test.test_reset_state                 PASS         950.00           0.01     132110.77  **
+                                                         ** test.test_official_vectors            PASS       94550.00           0.20     476386.13  **
+                                                         ** test.test_every_sbox_input            PASS      375350.00           0.78     482898.75  **
+                                                         ** test.test_random_vectors              PASS     4680950.00           8.02     583723.51  **
+                                                         ** test.test_inputs_ignored_while_busy   PASS       24350.00           0.04     659213.62  **
+                                                         ** test.test_read_before_done_ignored    PASS       26750.00           0.04     674349.74  **
+                                                         ** test.test_long_start_strobe           PASS       31350.00           0.04     734876.40  **
+                                                         ** test.test_start_has_priority          PASS       24350.00           0.04     661313.72  **
+                                                         ** test.test_reset_mid_encryption        PASS       40550.00           0.07     620142.46  **
+                                                         ** test.test_load_clears_done            PASS       25150.00           0.04     700164.28  **
+                                                         *********************************************************************************************
+                                                         ** TESTS=10 PASS=10 FAIL=0 SKIP=0                 5324300.01           9.35     569595.23  **
+                                                         *********************************************************************************************
+                                                         
+VCD info: dumpfile tb.vcd opened for output.
+make[1]: Leaving directory '/home/claude/present-tt/test'

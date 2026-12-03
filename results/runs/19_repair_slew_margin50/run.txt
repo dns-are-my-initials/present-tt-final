@@ -1,0 +1,1 @@
+slew repair 1: final config + DESIGN_REPAIR_MAX_SLEW_PCT=50, CLOCK_PERIOD=20 (rejected)

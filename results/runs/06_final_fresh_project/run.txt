@@ -1,0 +1,1 @@
+FINAL design, baseline config, fresh Vulkos project (present-final), CLOCK_PERIOD=20

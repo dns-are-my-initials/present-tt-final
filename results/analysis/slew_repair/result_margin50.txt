@@ -1,0 +1,8 @@
+pins over 0.75 ns at ss_100C_1v60 with max-RC wires: 191
+nets with a violation: 20; by driver: {'clkdlybuf4s25_1': 18, 'xor2_2': 1, 'nor2_2': 1}
+net          driver            fo  Ctot fF Cwire fF drv slew worst pin bad pins
+net28        clkdlybuf4s25_1   10     97.8     68.4    1.547     1.547       11
+net20        clkdlybuf4s25_1   10     69.2     45.9    1.102     1.102       11
+net27        clkdlybuf4s25_1    9     66.6     42.7    1.062     1.062       10
+net114       clkdlybuf4s25_1   10     66.1     50.4    1.054     1.054       11
+net111       clkdlybuf4s25_1   10     64.1     39.3    1.023     1.023       11

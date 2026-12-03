@@ -1,0 +1,26 @@
+block                                                           um2      GE  share
+data state register (64 FF) -> next-value logic              4861.3  1295.1  29.5%
+key register (80 FF) -> next-value logic                     2125.6   566.3  12.9%
+key register (80 FF)                                         1786.7   476.0  10.8%
+fill + decap (physical)                                      1764.2   470.0  10.7%
+hold-fix delay buffers                                       1661.6   442.7  10.1%
+data state register (64 FF)                                  1361.3   362.7   8.3%
+clock tree                                                   1046.0   278.7   6.3%
+repair buffers (fanout/input)                                 760.7   202.7   4.6%
+tap cells (physical)                                          281.5    75.0   1.7%
+input synchronisers (12 FF)                                   255.2    68.0   1.5%
+control: round counter, busy, done -> next-value logic        175.0    46.6   1.1%
+control: round counter, busy, done                            148.9    39.7   0.9%
+unattributed logic                                            122.6    32.7   0.7%
+input synchronisers (12 FF) -> next-value logic                90.1    24.0   0.5%
+tie cells (constant outputs)                                   52.6    14.0   0.3%
+TOTAL (core area incl. fill)                                16493.3  4394.0
+
+data state register (64 FF) -> next-value logic
+   mux2                           47 cells   529.3 um2  141.0 GE
+   xor/xnor                       88 cells  1431.4 um2  381.3 GE
+   other logic (S-box etc.)      377 cells  3008.3 um2  801.4 GE
+key register (80 FF) -> next-value logic
+   other logic (S-box etc.)       34 cells   208.7 um2   55.6 GE
+   mux2                          161 cells  1813.0 um2  483.0 GE
+   xor/xnor                        7 cells   113.9 um2   30.3 GE

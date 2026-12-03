@@ -1,0 +1,130 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/claude/present-tt/test'
+/opt/tools/bin/iverilog -o sim_build/gl/sim.vvp -D COCOTB_SIM=1 -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -I/home/claude/present-tt/test/../vulkos -f sim_build/gl/cmds.f  /home/claude/present-tt/test/sky130_cells_used.v /home/claude/present-tt/test/gate_level_netlist.v /home/claude/present-tt/test/tb.v
+rm -f results.xml
+MODULE=test TESTCASE= TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /opt/tools/bin/vvp -M /usr/local/lib/python3.13/dist-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/gl/sim.vvp  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /usr/local/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796124331
+     0.00ns INFO     cocotb.regression                  Found test test.test_reset_state
+     0.00ns INFO     cocotb.regression                  Found test test.test_official_vectors
+     0.00ns INFO     cocotb.regression                  Found test test.test_every_sbox_input
+     0.00ns INFO     cocotb.regression                  Found test test.test_random_vectors
+     0.00ns INFO     cocotb.regression                  Found test test.test_inputs_ignored_while_busy
+     0.00ns INFO     cocotb.regression                  Found test test.test_read_before_done_ignored
+     0.00ns INFO     cocotb.regression                  Found test test.test_long_start_strobe
+     0.00ns INFO     cocotb.regression                  Found test test.test_start_has_priority
+     0.00ns INFO     cocotb.regression                  Found test test.test_reset_mid_encryption
+     0.00ns INFO     cocotb.regression                  Found test test.test_load_clears_done
+     0.00ns INFO     cocotb.regression                  running test_reset_state (1/10)
+                                                          After reset every output is a clean 0/1 value, with busy = done = 0.
+                                                          
+                                                          Matters most at gate level: the 144 data and key flip-flops have no reset
+                                                          (to save area), so they start unknown (X). This shows the X never reaches
+                                                          an output pin.
+   950.00ns INFO     cocotb.tb                          [gate level] outputs defined after reset
+   950.00ns INFO     cocotb.regression                  test_reset_state passed
+   950.00ns INFO     cocotb.regression                  running test_official_vectors (2/10)
+                                                          The four official test vectors from the PRESENT paper.
+ 25300.00ns INFO     cocotb.regression                  test_official_vectors failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 227, in test_official_vectors
+                                                            assert got == ct, f"pt={pt:016X} key={key:020X}: got {got:016X}, want {ct:016X}"
+                                                        AssertionError: pt=0000000000000000 key=00000000000000000000: got ABB24C22431C0B7C, want 5579C1387B228445
+                                                        assert 12372034836378684284 == 6159166413734052933
+ 25300.00ns INFO     cocotb.regression                  running test_every_sbox_input (3/10)
+                                                          Plaintexts 0x000..0, 0x111..1, ..., 0xFFF..F with key 0.
+                                                          
+                                                          In round 1 every one of the 16 S-box instances sees every one of its
+                                                          16 possible inputs.
+ 49650.00ns INFO     cocotb.regression                  test_every_sbox_input failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 241, in test_every_sbox_input
+                                                            await chip.check(v * 0x1111111111111111, 0, label=f"nibble {v:X}")
+                                                          File "/home/claude/present-tt/test/test.py", line 192, in check
+                                                            assert got == want, (
+                                                                f"{label} pt={pt:016X} key={key:020X}: got {got:016X}, want {want:016X}")
+                                                        AssertionError: nibble 0 pt=0000000000000000 key=00000000000000000000: got ABB24C22431C0B7C, want 5579C1387B228445
+                                                        assert 12372034836378684284 == 6159166413734052933
+ 49650.00ns INFO     cocotb.regression                  running test_random_vectors (4/10)
+                                                          Random keys and plaintexts, back to back, against the golden model.
+ 74000.00ns INFO     cocotb.regression                  test_random_vectors failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 252, in test_random_vectors
+                                                            await chip.check(rng.getrandbits(64), rng.getrandbits(80), label=f"random #{i}")
+                                                          File "/home/claude/present-tt/test/test.py", line 192, in check
+                                                            assert got == want, (
+                                                                f"{label} pt={pt:016X} key={key:020X}: got {got:016X}, want {want:016X}")
+                                                        AssertionError: random #0 pt=51C9BC701E7EA419 key=8306F38B2FFC80A4DF5A: got 1450897A0D0F8CDE, want AE7399C8B7F0DD04
+                                                        assert 1463821036193549534 == 12570560072279710980
+ 74000.00ns INFO     cocotb.regression                  running test_inputs_ignored_while_busy (5/10)
+                                                          load_key, load_pt and start strobes during an encryption change nothing.
+ 98350.01ns INFO     cocotb.regression                  test_inputs_ignored_while_busy failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 273, in test_inputs_ignored_while_busy
+                                                            assert got == encrypt(pt, key), f"got {got:016X}, want {encrypt(pt, key):016X}"
+                                                        AssertionError: got 657814A708E75DCE, want 1A6D783F0C184F4D
+                                                        assert 7311616702677474766 == 1904310429628780365
+                                                         +  where 1904310429628780365 = encrypt(81985529216486895, 316059037807746189465)
+ 98350.01ns INFO     cocotb.regression                  running test_read_before_done_ignored (6/10)
+                                                          read_next before any result is ignored, and does not disturb loaded data.
+125100.01ns INFO     cocotb.regression                  test_read_before_done_ignored failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 293, in test_read_before_done_ignored
+                                                            assert got == encrypt(pt, key), f"got {got:016X}, want {encrypt(pt, key):016X}"
+                                                        AssertionError: got D03B994A4E4C0284, want 2AD0DE94E2E539CA
+                                                        assert 15004755127935173252 == 3085210475791989194
+                                                         +  where 3085210475791989194 = encrypt(18364758544493064720, 71392159128337962796950)
+125100.01ns INFO     cocotb.regression                  running test_long_start_strobe (7/10)
+                                                          A start pin held high for 100 cycles encrypts exactly once.
+156450.01ns INFO     cocotb.regression                  test_long_start_strobe failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 304, in test_long_start_strobe
+                                                            assert got == ct
+                                                        AssertionError: assert 6341875385209367891 == 16657766916304425033
+156450.01ns INFO     cocotb.regression                  running test_start_has_priority (8/10)
+                                                          start and load_key pressed together: start wins, the key is not shifted.
+180800.01ns INFO     cocotb.regression                  test_start_has_priority failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 320, in test_start_has_priority
+                                                            assert got == encrypt(pt, key), f"got {got:016X}, want {encrypt(pt, key):016X}"
+                                                        AssertionError: got 45F3A1CBC77A451A, want 73F762A089D85947
+                                                        assert 5040550304554829082 == 8356256075256191303
+                                                         +  where 8356256075256191303 = encrypt(1234605616436508552, 725671550806585233117474)
+180800.01ns INFO     cocotb.regression                  running test_reset_mid_encryption (9/10)
+                                                          Reset during an encryption clears busy and done, and the chip recovers.
+221350.01ns INFO     cocotb.regression                  test_reset_mid_encryption failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 336, in test_reset_mid_encryption
+                                                            assert await chip.encrypt(pt, key) == ct
+                                                        AssertionError: assert 8801878736996954924 == 11606620420646125947
+221350.01ns INFO     cocotb.regression                  running test_load_clears_done (10/10)
+                                                          Loading new data after a result clears done and blanks the output.
+245700.01ns INFO     cocotb.regression                  test_load_clears_done failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/claude/present-tt/test/test.py", line 346, in test_load_clears_done
+                                                            assert await chip.encrypt(pt, key) == ct
+                                                        AssertionError: assert 15401491813798203803 == 3689535319099707602
+245700.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test.test_reset_state                 PASS         950.00           0.01      68602.89  **
+                                                        ** test.test_official_vectors            FAIL       24350.00           0.04     672027.02  **
+                                                        ** test.test_every_sbox_input            FAIL       24350.00           0.04     677097.18  **
+                                                        ** test.test_random_vectors              FAIL       24350.00           0.04     578559.12  **
+                                                        ** test.test_inputs_ignored_while_busy   FAIL       24350.00           0.04     565996.88  **
+                                                        ** test.test_read_before_done_ignored    FAIL       26750.00           0.04     616135.38  **
+                                                        ** test.test_long_start_strobe           FAIL       31350.00           0.04     698991.23  **
+                                                        ** test.test_start_has_priority          FAIL       24350.00           0.04     585380.33  **
+                                                        ** test.test_reset_mid_encryption        FAIL       40550.00           0.06     644243.64  **
+                                                        ** test.test_load_clears_done            FAIL       24350.00           0.04     639375.64  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=1 FAIL=9 SKIP=0                   245700.01           0.54     453570.60  **
+                                                        *********************************************************************************************
+                                                        
+VCD info: dumpfile tb.vcd opened for output.
+make[1]: Leaving directory '/home/claude/present-tt/test'

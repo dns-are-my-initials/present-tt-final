@@ -1,0 +1,15 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796124344" />
+    <testcase name="test_reset_state" classname="test" file="/home/claude/present-tt/test/test.py" lineno="203" time="0.0023148059844970703" sim_time_ns="950.001" ratio_time="410401.99755937787" />
+    <testcase name="test_official_vectors" classname="test" file="/home/claude/present-tt/test/test.py" lineno="219" time="0.09363865852355957" sim_time_ns="94550.00099999999" ratio_time="1009732.5451988521" />
+    <testcase name="test_every_sbox_input" classname="test" file="/home/claude/present-tt/test/test.py" lineno="231" time="0.3375399112701416" sim_time_ns="375350.00100000005" ratio_time="1112016.648898145" />
+    <testcase name="test_random_vectors" classname="test" file="/home/claude/present-tt/test/test.py" lineno="245" time="21.988246202468872" sim_time_ns="23400950.001000002" ratio_time="1064248.1344588778" />
+    <testcase name="test_inputs_ignored_while_busy" classname="test" file="/home/claude/present-tt/test/test.py" lineno="256" time="0.021704912185668945" sim_time_ns="24350.0009999983" ratio_time="1121865.907205827" />
+    <testcase name="test_read_before_done_ignored" classname="test" file="/home/claude/present-tt/test/test.py" lineno="279" time="0.02347087860107422" sim_time_ns="26750.001000002027" ratio_time="1139710.2534873888" />
+    <testcase name="test_long_start_strobe" classname="test" file="/home/claude/present-tt/test/test.py" lineno="297" time="0.02707982063293457" sim_time_ns="31350.0009999983" ratio_time="1157688.6503402584" />
+    <testcase name="test_start_has_priority" classname="test" file="/home/claude/present-tt/test/test.py" lineno="308" time="0.022589921951293945" sim_time_ns="24350.001000002027" ratio_time="1077914.3483763682" />
+    <testcase name="test_reset_mid_encryption" classname="test" file="/home/claude/present-tt/test/test.py" lineno="324" time="0.03455400466918945" sim_time_ns="40550.0009999983" ratio_time="1173525.3666894147" />
+    <testcase name="test_load_clears_done" classname="test" file="/home/claude/present-tt/test/test.py" lineno="340" time="0.02225470542907715" sim_time_ns="25150.001000002027" ratio_time="1130098.1304898332" />
+  </testsuite>
+</testsuites>

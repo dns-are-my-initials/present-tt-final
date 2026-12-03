@@ -1,0 +1,23 @@
+{
+ "design__instance__utilization": 0.891974,
+ "timing__setup__ws": 4.521096514021728,
+ "timing__hold__ws": 0.10844309090983778,
+ "timing__setup__ws__corner:nom_tt_025C_1v80": 11.328409642109605,
+ "design__max_slew_violation__count__corner:max_ss_100C_1v60": 218,
+ "design__max_slew_violation__count__corner:nom_ss_100C_1v60": 174,
+ "design__max_slew_violation__count__corner:min_ss_100C_1v60": 118,
+ "design__max_slew_violation__count__corner:nom_tt_025C_1v80": 11,
+ "design__max_slew_violation__count__corner:max_tt_025C_1v80": 11,
+ "design__max_cap_violation__count": 0,
+ "design__max_fanout_violation__count": 1,
+ "design__instance__count__hold_buffer": 166,
+ "design__instance__count__class:timing_repair_buffer": 261,
+ "route__wirelength": 36209,
+ "power__total": 0.0036829363089054823,
+ "magic__drc_error__count": 0,
+ "design__lvs_error__count": 0,
+ "route__antenna_violation__count": 0,
+ "design__instance__count": 2091,
+ "design__instance__count__class:sequential_cell": 167,
+ "note": "key metrics transcribed from chat paste"
+}

@@ -1,0 +1,16 @@
+limit 0.75 ns:   9 nets over,   99 pins; drivers: {'clkdlybuf4s25_1': 9}
+limit 1.0 ns:   0 nets over,    0 pins; drivers: {}
+limit 1.5 ns:   0 nets over,    0 pins; drivers: {}
+worst 12:
+   0.78 ns  net20      load  48.6 fF  fanout 10  driver clkdlybuf4s25_1
+   0.78 ns  net57      load  48.6 fF  fanout 10  driver clkdlybuf4s25_1
+   0.78 ns  net14      load  48.6 fF  fanout 10  driver clkdlybuf4s25_1
+   0.78 ns  net18      load  48.6 fF  fanout 10  driver clkdlybuf4s25_1
+   0.78 ns  net22      load  48.6 fF  fanout 10  driver clkdlybuf4s25_1
+   0.78 ns  net74      load  48.4 fF  fanout 10  driver clkdlybuf4s25_1
+   0.76 ns  net56      load  47.5 fF  fanout 10  driver clkdlybuf4s25_1
+   0.75 ns  net63      load  46.7 fF  fanout 10  driver clkdlybuf4s25_1
+   0.75 ns  net59      load  46.7 fF  fanout 10  driver clkdlybuf4s25_1
+   0.71 ns  _0467_     load  33.7 fF  fanout  8  driver xnor2_2
+   0.71 ns  net54      load  44.1 fF  fanout 10  driver clkdlybuf4s25_1
+   0.71 ns  _0446_     load  33.5 fF  fanout  8  driver xnor2_2
