@@ -10,21 +10,23 @@ ss_100C_1v60, i.e. about 73 MHz possible, run at 50 MHz); 3.68 mW; DRC 0, LVS 0,
 Verified by a Verilog testbench and 11 cocotb tests on both the RTL and the
 post-layout gate-level netlist.
 
+**Logbook**: `5B2_logbook.pdf` in the root of this repository. Download it to view. 
+
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| `model/` | Python golden model (`present.py`, matches the paper's 4 test vectors) and pytest tests; generators for the Verilog testbenches |
+| `model/` | Python model (`present.py`, matches the paper's 4 test vectors) and pytest tests; generators for the Verilog testbenches |
 | `hw/` | Verilog source (final design) and unit testbenches; `hw/archive/` holds every other version |
 | `test/` | cocotb suite (RTL and gate level), Makefiles, bundled SkyWater cell models |
 | `5B2_final/` | **The final design for evaluation**: the Vulkos project exactly as run (config.json, Makefile, src/, tb/, test/) plus its layout images, metrics and logs |
-| `docs/` | Interface specification |
+| `5B2_final/docs/` | Interface specification |
 | `results/runs/` | Every LibreLane run: metrics.json + a one-line description, comparison tables |
 | `results/analysis/` | Slew/fanout analysis, area breakdown vs the PRESENT paper, v3 pre-checks |
 | `results/verification/` | Simulation and gate-level logs, results.xml, sabotage test |
 | `results/figures/` | Clock-sweep figures |
 | `tools/` | `build_project.py`, `collect_metrics.py`, `plot_clock_sweep.py` |
-| `logbook/` | Logbook (LaTeX source `5B2_logbook.tex` and figures) |
+| `5B2_logbook.pdf` | Logbook (PDF) |
 
 ## Version history (tags)
 
